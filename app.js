@@ -296,3 +296,82 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+// G DEV 2.0 - EFEITO 3D NOS CARDS
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const cards = document.querySelectorAll(
+        ".card, .project"
+    );
+
+    const mouseAvailable = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!mouseAvailable || reducedMotion) return;
+
+    cards.forEach(card => {
+
+        card.classList.add("tilt-card");
+
+        // Movimento do cursor
+
+        card.addEventListener("pointermove", event => {
+
+            if (event.pointerType === "touch") return;
+
+            const rect = card.getBoundingClientRect();
+
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((centerY - y) / centerY) * 10;
+
+            const rotateY = ((x - centerX) / centerX) * 10;
+
+            card.style.setProperty(
+                "--rotate-x",
+                `${rotateX}deg`
+            );
+
+            card.style.setProperty(
+                "--rotate-y",
+                `${rotateY}deg`
+            );
+
+            card.style.setProperty(
+                "--glow-x",
+                `${(x / rect.width) * 100}%`
+            );
+
+            card.style.setProperty(
+                "--glow-y",
+                `${(y / rect.height) * 100}%`
+            );
+
+            card.classList.add("is-tilting");
+
+        });
+
+        // Retornar a posicao original
+
+        card.addEventListener("pointerleave", () => {
+
+            card.classList.remove("is-tilting");
+
+            card.style.setProperty("--rotate-x", "0deg");
+            card.style.setProperty("--rotate-y", "0deg");
+
+        });
+
+    });
+
+});
+

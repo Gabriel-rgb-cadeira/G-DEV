@@ -1,5 +1,5 @@
 
-/* G DEV 2.0 - INTERFACE */
+d /* G DEV 2.0 - INTERFACE */
 
 html {
     scroll-behavior: smooth;
@@ -154,4 +154,77 @@ header {
     #particles-canvas {
         display: none;
     }
+}
+
+/* G DEV 2.0 - CARDS INTERATIVOS 3D */
+
+.tilt-card {
+    position: relative;
+    isolation: isolate;
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Iluminacao dinamica */
+
+.tilt-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at var(--glow-x, 50%) var(--glow-y, 50%),
+        rgba(98, 202, 255, 0.18),
+        transparent 65%
+    );
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .tilt-card:hover {
+        border-color: #62caff;
+
+        box-shadow:
+            0 15px 40px rgba(0, 140, 255, 0.18),
+            0 0 20px rgba(98, 202, 255, 0.08);
+    }
+
+    .tilt-card:hover::after {
+        opacity: 1;
+    }
+
+    .tilt-card.is-tilting {
+        transform:
+            perspective(900px)
+            rotateX(var(--rotate-x, 0deg))
+            rotateY(var(--rotate-y, 0deg))
+            scale(1.035);
+    }
+
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tilt-card,
+    .tilt-card:hover {
+        transform: none !important;
+        transition: none;
+    }
+
+    .tilt-card::after {
+        display: none;
+    }
+
 }
