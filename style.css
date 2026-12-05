@@ -1,0 +1,130 @@
+
+/* G DEV 2.0 - INTERFACE */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* MENU COM EFEITO DE VIDRO */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 13, 25, 0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(98, 202, 255, 0.15);
+}
+
+/* FUNDO INTERATIVO */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #080d19;
+    background-image:
+        radial-gradient(
+            circle at var(--mouse-x, 70%) var(--mouse-y, 40%),
+            rgba(0, 140, 255, 0.20),
+            transparent 40%
+        ),
+        linear-gradient(rgba(98, 202, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(98, 202, 255, 0.04) 1px, transparent 1px);
+    background-size: auto, 45px 45px, 45px 45px;
+}
+
+/* TITULO COM GRADIENTE */
+
+.hero h1 span {
+    background: linear-gradient(
+        110deg,
+        #ffffff,
+        #62caff,
+        #438bf8
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* IMAGEM PRINCIPAL */
+
+.hero img {
+    box-shadow: 0 0 60px rgba(0, 140, 255, 0.15);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+/* BOTOES */
+
+.button {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+/* CARDS INTERATIVOS */
+
+.card {
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hero img:hover {
+        transform: scale(1.025);
+        box-shadow: 0 0 70px rgba(0, 140, 255, 0.30);
+    }
+
+    .button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 25px rgba(98, 202, 255, 0.25);
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        border-color: #62caff;
+        box-shadow: 0 10px 35px rgba(0, 140, 255, 0.15);
+    }
+}
+
+/* ANIMACOES DE ENTRADA */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero img,
+    .button,
+    .card,
+    .reveal {
+        transition: none;
+    }
+}
+
