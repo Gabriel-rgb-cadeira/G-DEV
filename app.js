@@ -70,3 +70,229 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+// G DEV 2.0 - REDE DE PARTICULAS
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const hero = document.querySelector(".hero");
+
+    if (!hero) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    const canvas = document.createElement("canvas");
+
+    canvas.id = "particles-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+
+    hero.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    let width;
+    let height;
+    let particles = [];
+    let animationId = null;
+
+    const mouse = {
+        x: -1000,
+        y: -1000
+    };
+
+    // Criacao das particulas
+
+    function resizeCanvas() {
+
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const quantity = width < 768 ? 30 : 80;
+
+        particles = [];
+
+        for (let i = 0; i < quantity; i++) {
+
+            particles.push({
+
+                x: Math.random() * width,
+                y: Math.random() * height,
+
+                vx: (Math.random() - 0.5) * 0.7,
+                vy: (Math.random() - 0.5) * 0.7,
+
+                radius: Math.random() * 1.5 + 0.8
+
+            });
+
+        }
+
+    }
+
+    // Detectar movimento do mouse
+
+    hero.addEventListener("pointermove", (event) => {
+
+        if (event.pointerType === "touch") return;
+
+        const rect = hero.getBoundingClientRect();
+
+        mouse.x = event.clientX - rect.left;
+        mouse.y = event.clientY - rect.top;
+
+    });
+
+    hero.addEventListener("pointerleave", () => {
+
+        mouse.x = -1000;
+        mouse.y = -1000;
+
+    });
+
+    // Desenhar conexoes
+
+    function connect(a, b, opacity) {
+
+        ctx.beginPath();
+
+        ctx.strokeStyle =
+            `rgba(98, 202, 255, ${opacity})`;
+
+        ctx.lineWidth = 0.8;
+
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+
+        ctx.stroke();
+
+    }
+
+    // Animacao principal
+
+    function animate() {
+
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach((p, index) => {
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x <= 0 || p.x >= width) {
+                p.vx *= -1;
+                p.x = Math.max(0, Math.min(width, p.x));
+            }
+
+            if (p.y <= 0 || p.y >= height) {
+                p.vy *= -1;
+                p.y = Math.max(0, Math.min(height, p.y));
+            }
+
+            ctx.beginPath();
+
+            ctx.fillStyle = "#62caff";
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.radius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            // Conexoes entre particulas
+
+            for (let j = index + 1;
+                j < particles.length; j++) {
+
+                const other = particles[j];
+
+                const distance = Math.hypot(
+                    p.x - other.x,
+                    p.y - other.y
+                );
+
+                if (distance < 120) {
+
+                    connect(
+                        p,
+                        other,
+                        0.35 * (1 - distance / 120)
+                    );
+
+                }
+
+            }
+
+            // Conexoes com o cursor
+
+            const mouseDistance = Math.hypot(
+                p.x - mouse.x,
+                p.y - mouse.y
+            );
+
+            if (mouseDistance < 180) {
+
+                connect(
+                    p,
+                    mouse,
+                    0.8 * (1 - mouseDistance / 180)
+                );
+
+            }
+
+        });
+
+        animationId = requestAnimationFrame(animate);
+
+    }
+
+    resizeCanvas();
+
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(resizeCanvas).observe(hero);
+    } else {
+        window.addEventListener("resize", resizeCanvas);
+    }
+
+    // Pausar quando a secao estiver fora da tela
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(entries => {
+
+            if (entries[0].isIntersecting) {
+
+                if (animationId === null) animate();
+
+            } else {
+
+                cancelAnimationFrame(animationId);
+                animationId = null;
+
+            }
+
+        });
+
+        observer.observe(hero);
+
+    } else {
+
+        animate();
+
+    }
+
+});
+
