@@ -370,3 +370,91 @@ header {
     }
 
 }
+
+/* G DEV 2.0 - VITRINE DE PROJETOS */
+
+#projetos .project {
+    margin-top: 35px;
+    border: 1px solid #273651;
+    border-radius: 24px;
+    background: #10192c;
+    overflow: hidden;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+#projetos .project:hover {
+    border-color: #62caff;
+    box-shadow: 0 15px 50px rgba(0, 140, 255, 0.15);
+}
+
+/* Imagem clicavel */
+
+.project-visual {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.project-visual > img {
+    transition: transform 0.6s ease;
+}
+
+.project-visual:hover > img {
+    transform: scale(1.06);
+}
+
+/* Titulo do projeto */
+
+.project-copy h3 {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
+
+/* Tecnologias utilizadas */
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.tech-tags span {
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: rgba(98, 202, 255, 0.07);
+    border: 1px solid rgba(98, 202, 255, 0.2);
+    color: #62caff;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.tech-tags span:hover {
+    background: rgba(98, 202, 255, 0.18);
+}
+
+/* Botao de acesso */
+
+.project-copy .button {
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-visual > img,
+    #projetos .project,
+    .tech-tags span {
+        transition: none;
+    }
+
+    .project-visual:hover > img {
+        transform: none;
+    }
+}
