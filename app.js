@@ -375,3 +375,146 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+// G DEV 2.0 - SIMULADOR DE ORCAMENTO
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const simulator = document.querySelector("#orcamento");
+
+    if (!simulator) return;
+
+    const inputs = simulator.querySelectorAll("input");
+    const totalDisplay = document.querySelector("#budget-total");
+    const itemsDisplay = document.querySelector("#budget-items");
+    const sendButton = document.querySelector("#send-budget");
+    const feedback = document.querySelector("#budget-feedback");
+
+    const formatBRL = value => {
+
+        return value.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    };
+
+    // Calcular valores selecionados
+
+    function getBudget() {
+
+        const site = simulator.querySelector(
+            'input[name="site-type"]:checked'
+        );
+
+        const extras = Array.from(
+            simulator.querySelectorAll(
+                'input[name="extra"]:checked'
+            )
+        );
+
+        let total = Number(site.value);
+
+        extras.forEach(extra => {
+
+            total += Number(extra.value);
+
+        });
+
+        return {
+            site: site.dataset.name,
+            extras: extras.map(extra => extra.dataset.name),
+            total: total
+        };
+
+    }
+
+    // Atualizar resumo automaticamente
+
+    function updateBudget() {
+
+        const budget = getBudget();
+
+        totalDisplay.textContent = formatBRL(budget.total);
+
+        itemsDisplay.replaceChildren();
+
+        [budget.site, ...budget.extras].forEach(item => {
+
+            const li = document.createElement("li");
+
+            li.textContent = item;
+
+            itemsDisplay.appendChild(li);
+
+        });
+
+        totalDisplay.classList.remove("price-update");
+
+        void totalDisplay.offsetWidth;
+
+        totalDisplay.classList.add("price-update");
+
+    }
+
+    inputs.forEach(input => {
+
+        input.addEventListener("change", updateBudget);
+
+    });
+
+    // Enviar solicitacao pelo WhatsApp
+
+    sendButton.addEventListener("click", () => {
+
+        const budget = getBudget();
+
+        // Aproveitar o WhatsApp que ja existe no site
+
+        const existingLink = document.querySelector(
+            'a[href*="wa.me/"], a[href*="api.whatsapp.com/send"]'
+        );
+
+        if (!existingLink) {
+
+            feedback.textContent =
+                "WhatsApp ainda não configurado.";
+
+            return;
+
+        }
+
+        const whatsappURL = new URL(existingLink.href);
+
+        const message = [
+            "Olá! Conheci a G Dev pelo site.",
+            "",
+            "Gostaria de solicitar um orçamento.",
+            "",
+            "Projeto: " + budget.site,
+            "",
+            "Funcionalidades adicionais:",
+            budget.extras.length
+                ? budget.extras.map(e => "- " + e).join("\n")
+                : "Nenhuma",
+            "",
+            "Investimento estimado: " + formatBRL(budget.total),
+            "",
+            "Gostaria de conversar sobre meu projeto!"
+        ].join("\n");
+
+        whatsappURL.searchParams.set("text", message);
+
+        feedback.textContent = "";
+
+        window.open(
+            whatsappURL.toString(),
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    });
+
+    updateBudget();
+
+});
+

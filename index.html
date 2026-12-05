@@ -358,7 +358,7 @@
     <header>
         <nav class="wrap" aria-label="Navegação principal">
             <a href="#inicio" class="brand"><span class="mark" aria-hidden="true">G</span> G Dev</a>
-            <div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Meus projetos</a><a
+            <div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Meus projetos</a><a href="#orcamento">Orçamento</a><a
                     href="#contato">Contato</a></div>
             <a href="#contato" class="button outline">Iniciar projeto</a>
         </nav>
@@ -456,6 +456,162 @@
                 </article>
             </div>
         </section>
+
+<!-- SIMULADOR DE ORCAMENTO G DEV -->
+
+<section class="section" id="orcamento"
+    aria-labelledby="orcamento-titulo">
+
+    <div class="wrap">
+
+        <p class="kicker">Monte seu projeto</p>
+
+        <h2 id="orcamento-titulo">
+            Quanto custa transformar seu negócio?
+        </h2>
+
+        <p class="lead">
+            Personalize seu projeto e descubra
+            uma estimativa de investimento.
+        </p>
+
+        <div class="budget-grid">
+
+            <div class="budget-options">
+
+                <h3>01 — Escolha seu projeto</h3>
+
+                <div class="budget-types">
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="350"
+                            data-name="Site institucional"
+                            checked>
+                        <span>Site institucional</span>
+                        <strong>R$ 350</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="550"
+                            data-name="Site profissional">
+                        <span>Site profissional</span>
+                        <strong>R$ 550</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="650"
+                            data-name="Cardápio digital">
+                        <span>Cardápio digital</span>
+                        <strong>R$ 650</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="750"
+                            data-name="Catálogo digital">
+                        <span>Catálogo digital</span>
+                        <strong>R$ 750</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="900"
+                            data-name="Sistema de agendamento">
+                        <span>Sistema de agendamento</span>
+                        <strong>R$ 900</strong>
+                    </label>
+
+                </div>
+
+                <h3>02 — Personalize seu projeto</h3>
+
+                <div class="budget-extras">
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="100"
+                            data-name="Otimização SEO">
+                        <span>Otimização SEO</span>
+                        <strong>+ R$ 100</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="150"
+                            data-name="Aplicativo instalável PWA">
+                        <span>Aplicativo instalável (PWA)</span>
+                        <strong>+ R$ 150</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="120"
+                            data-name="Identidade visual">
+                        <span>Identidade visual</span>
+                        <strong>+ R$ 120</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="80"
+                            data-name="Animações personalizadas">
+                        <span>Animações personalizadas</span>
+                        <strong>+ R$ 80</strong>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- RESUMO DO ORCAMENTO -->
+
+            <div class="budget-summary">
+
+                <p class="kicker">Seu investimento</p>
+
+                <p class="budget-from">A partir de</p>
+
+                <div id="budget-total" aria-live="polite">
+                    R$ 350,00
+                </div>
+
+                <p class="budget-note">
+                    Estimativa personalizada para seu projeto.
+                </p>
+
+                <hr>
+
+                <h3>Resumo do projeto</h3>
+
+                <ul id="budget-items">
+                    <li>Site institucional</li>
+                </ul>
+
+                <button type="button"
+                    class="budget-whatsapp"
+                    id="send-budget">
+                    Solicitar orçamento via WhatsApp ↗
+                </button>
+
+                <p id="budget-feedback" role="status"></p>
+
+                <p class="budget-disclaimer">
+                    Valores estimados, sujeitos à análise
+                    do projeto. Domínio, hospedagem paga,
+                    manutenção e serviços externos não inclusos.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
         <section class="section" id="contato" aria-labelledby="contato-titulo">
             <div class="wrap contact">
                 <div>
