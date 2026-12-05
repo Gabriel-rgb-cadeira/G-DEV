@@ -228,3 +228,145 @@ header {
     }
 
 }
+
+/* G DEV 2.0 - NOVA IDENTIDADE VISUAL */
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    margin-bottom: 24px;
+
+    border: 1px solid rgba(98, 202, 255, 0.25);
+    border-radius: 50px;
+
+    background: rgba(98, 202, 255, 0.06);
+    color: #62caff;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Indicador pulsante */
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: #42e89c;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #42e89c;
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(66, 232, 156, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(66, 232, 156, 0);
+    }
+}
+
+/* Novo titulo principal */
+
+.hero .hero-title {
+    font-size: clamp(36px, 4.8vw, 76px);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    margin: 0 0 24px;
+
+    animation: heroEntrance 0.9s ease both;
+}
+
+.hero .hero-title span {
+    background: linear-gradient(
+        110deg,
+        #a0ecff,
+        #62caff,
+        #438bf8,
+        #a0ecff
+    );
+
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientMove 6s linear infinite;
+}
+
+/* Texto de apresentacao */
+
+.hero-description {
+    max-width: 540px;
+    color: #b5c2d8;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+
+    animation: heroEntrance 1s 0.2s ease both;
+}
+
+/* Animacao do degrade */
+
+@keyframes gradientMove {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 250% center;
+    }
+}
+
+/* Entrada suave */
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .hero .hero-title {
+        font-size: clamp(30px, 8vw, 48px);
+        letter-spacing: -0.035em;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .availability {
+        font-size: 10px;
+    }
+
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .status-dot,
+    .hero .hero-title,
+    .hero .hero-title span,
+    .hero-description {
+        animation: none;
+    }
+
+}
