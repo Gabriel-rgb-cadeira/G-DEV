@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d19">
+
+    <meta name="description"
+          content="Personalize seu projeto e solicite
+          um orçamento de desenvolvimento web com a G Dev.">
+
+    <title>Solicitar orçamento | G Dev</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="./app.js" defer></script>
+
+</head>
+
+<body class="quote-page">
+
+    <header class="quote-header">
+
+        <nav class="quote-nav">
+
+            <a href="./index.html" class="quote-brand">
+                <span>G</span> G Dev
+            </a>
+
+            <a href="./index.html" class="quote-back">
+                ← Voltar ao site
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero quote-hero">
+
+            <div class="quote-container">
+
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    Disponível para novos projetos
+                </div>
+
+                <p class="quote-kicker">
+                    VAMOS CONSTRUIR ALGO INCRÍVEL
+                </p>
+
+                <h1 class="hero-title">
+                    Seu próximo projeto<br>
+                    <span>começa aqui.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Personalize sua experiência digital
+                    e descubra o investimento necessário
+                    para transformar seu negócio.
+                </p>
+
+                <a href="#orcamento" class="quote-start">
+                    Começar meu projeto ↓
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SIMULADOR DE ORCAMENTO G DEV -->
+
+<section class="section" id="orcamento"
+    aria-labelledby="orcamento-titulo">
+
+    <div class="wrap">
+
+        <p class="kicker">Monte seu projeto</p>
+
+        <h2 id="orcamento-titulo">
+            Quanto custa transformar seu negócio?
+        </h2>
+
+        <p class="lead">
+            Personalize seu projeto e descubra
+            uma estimativa de investimento.
+        </p>
+
+        <div class="budget-grid">
+
+            <div class="budget-options">
+
+                <h3>01 — Escolha seu projeto</h3>
+
+                <div class="budget-types">
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="350"
+                            data-name="Site institucional"
+                            checked>
+                        <span>Site institucional</span>
+                        <strong>R$ 350</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="550"
+                            data-name="Site profissional">
+                        <span>Site profissional</span>
+                        <strong>R$ 550</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="650"
+                            data-name="Cardápio digital">
+                        <span>Cardápio digital</span>
+                        <strong>R$ 650</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="750"
+                            data-name="Catálogo digital">
+                        <span>Catálogo digital</span>
+                        <strong>R$ 750</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="radio" name="site-type"
+                            value="900"
+                            data-name="Sistema de agendamento">
+                        <span>Sistema de agendamento</span>
+                        <strong>R$ 900</strong>
+                    </label>
+
+                </div>
+
+                <h3>02 — Personalize seu projeto</h3>
+
+                <div class="budget-extras">
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="100"
+                            data-name="Otimização SEO">
+                        <span>Otimização SEO</span>
+                        <strong>+ R$ 100</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="150"
+                            data-name="Aplicativo instalável PWA">
+                        <span>Aplicativo instalável (PWA)</span>
+                        <strong>+ R$ 150</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="120"
+                            data-name="Identidade visual">
+                        <span>Identidade visual</span>
+                        <strong>+ R$ 120</strong>
+                    </label>
+
+                    <label class="budget-option">
+                        <input type="checkbox" name="extra"
+                            value="80"
+                            data-name="Animações personalizadas">
+                        <span>Animações personalizadas</span>
+                        <strong>+ R$ 80</strong>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- RESUMO DO ORCAMENTO -->
+
+            <div class="budget-summary">
+
+                <p class="kicker">Seu investimento</p>
+
+                <p class="budget-from">A partir de</p>
+
+                <div id="budget-total" aria-live="polite">
+                    R$ 350,00
+                </div>
+
+                <p class="budget-note">
+                    Estimativa personalizada para seu projeto.
+                </p>
+
+                <hr>
+
+                <h3>Resumo do projeto</h3>
+
+                <ul id="budget-items">
+                    <li>Site institucional</li>
+                </ul>
+
+                <button type="button"
+                    class="budget-whatsapp"
+                    id="send-budget">
+                    Solicitar orçamento via WhatsApp ↗
+                </button>
+
+                <p id="budget-feedback" role="status"></p>
+
+                <p class="budget-disclaimer">
+                    Valores estimados, sujeitos à análise
+                    do projeto. Domínio, hospedagem paga,
+                    manutenção e serviços externos não inclusos.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <footer class="quote-footer">
+
+        <p>G Dev — Desenvolvimento Web</p>
+
+        <p>Tecnologia, criatividade e inovação.</p>
+
+        <a href="https://wa.me/5511921606294"
+           target="_blank"
+           rel="noopener noreferrer">
+            Fale com a G Dev
+        </a>
+
+    </footer>
+
+</body>
+
+</html>

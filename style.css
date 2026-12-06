@@ -691,3 +691,205 @@ header {
     }
 
 }
+
+/* G DEV 2.0 - PAGINA EXCLUSIVA DE ORCAMENTO */
+
+.quote-page {
+    margin: 0;
+    background: #080d19;
+    color: #f3f7ff;
+    font-family: system-ui, sans-serif;
+    color-scheme: dark;
+}
+
+.quote-page * {
+    box-sizing: border-box;
+}
+
+.quote-page a {
+    text-decoration: none;
+}
+
+.quote-page .wrap,
+.quote-container {
+    width: min(1120px, 92%);
+    margin-inline: auto;
+}
+
+/* MENU SUPERIOR */
+
+.quote-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 13, 25, 0.9);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #273651;
+}
+
+.quote-nav {
+    width: min(1120px, 92%);
+    margin: auto;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.quote-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #f3f7ff;
+}
+
+.quote-brand span {
+    background: linear-gradient(
+        135deg, #a0ecff, #438bf8
+    );
+    color: #080d19;
+    padding: 9px 13px;
+    border-radius: 10px;
+}
+
+.quote-back {
+    padding: 10px 18px;
+    border: 1px solid #273651;
+    border-radius: 8px;
+    color: #62caff;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.quote-back:hover {
+    border-color: #62caff;
+    background: rgba(98, 202, 255, 0.08);
+}
+
+/* APRESENTACAO DA PAGINA */
+
+.quote-hero {
+    padding: 100px 0;
+    text-align: center;
+    border-bottom: 1px solid #273651;
+}
+
+.quote-kicker {
+    color: #62caff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.quote-hero .hero-title {
+    font-size: clamp(38px, 6vw, 80px);
+    margin: 25px 0;
+}
+
+.quote-hero .hero-title span {
+    color: #62caff;
+}
+
+.quote-hero .hero-description {
+    max-width: 650px;
+    margin: 25px auto 35px;
+    color: #b5c2d8;
+    line-height: 1.7;
+}
+
+.quote-start {
+    display: inline-block;
+    background: #62caff;
+    color: #080d19;
+    padding: 16px 28px;
+    border-radius: 10px;
+    font-weight: 750;
+    transition: 0.3s ease;
+}
+
+.quote-start:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(98, 202, 255, 0.35);
+}
+
+/* SIMULADOR DE ORCAMENTO */
+
+.quote-page #orcamento {
+    padding: 80px 0;
+    scroll-margin-top: 100px;
+}
+
+.quote-page .kicker {
+    color: #62caff;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.quote-page h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.2;
+}
+
+.quote-page .lead {
+    color: #b5c2d8;
+    line-height: 1.7;
+}
+
+/* RODAPE */
+
+.quote-footer {
+    padding: 40px 20px;
+    text-align: center;
+    background: #10192c;
+    border-top: 1px solid #273651;
+    color: #b5c2d8;
+    font-size: 14px;
+}
+
+.quote-footer a {
+    color: #62caff;
+}
+
+/* RESPONSIVIDADE PARA CELULAR */
+
+@media (max-width: 768px) {
+
+    .quote-hero {
+        padding: 65px 0;
+    }
+
+    .quote-page #orcamento {
+        padding: 45px 0;
+    }
+
+    .quote-brand {
+        font-size: 18px;
+    }
+
+    .quote-back {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .quote-kicker {
+        letter-spacing: 1.5px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quote-start,
+    .quote-back {
+        transition: none;
+    }
+
+    .quote-start:hover {
+        transform: none;
+    }
+
+}
