@@ -557,3 +557,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1200);
 
 })();
+
+// G DEV - MENU MOBILE INTERATIVO
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const toggle = document.getElementById("mobile-toggle");
+    const menu = document.getElementById("mobile-menu");
+
+    if (!toggle || !menu) return;
+
+    function setMenu(open) {
+
+        toggle.classList.toggle("active", open);
+        menu.classList.toggle("active", open);
+
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label",
+            open ? "Fechar menu" : "Abrir menu"
+        );
+
+    }
+
+    toggle.addEventListener("click", () => {
+
+        setMenu(!menu.classList.contains("active"));
+
+    });
+
+    menu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            setMenu(false);
+        });
+
+    });
+
+    document.addEventListener("click", event => {
+
+        if (!menu.contains(event.target) &&
+            !toggle.contains(event.target)) {
+
+            setMenu(false);
+
+        }
+
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            setMenu(false);
+        }
+
+    });
+
+});
