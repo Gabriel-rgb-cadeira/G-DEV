@@ -613,3 +613,64 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// =========================================
+// G DEV 2.0 - ANIMACAO DO PROCESSO
+// =========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const processCards = document.querySelectorAll(
+        ".process-card"
+    );
+
+    if (!processCards.length) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const processObserver = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.remove(
+                        "process-hidden"
+                    );
+
+                    entry.target.classList.add(
+                        "process-visible"
+                    );
+
+                    processObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.15
+        }
+
+    );
+
+    processCards.forEach((card) => {
+
+        card.classList.add("process-hidden");
+
+        processObserver.observe(card);
+
+    });
+
+});
+
+// FIM DA ANIMACAO DO PROCESSO
