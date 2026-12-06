@@ -517,3 +517,43 @@ document.addEventListener("DOMContentLoaded", () => {
     updateBudget();
 
 });
+
+// G DEV - ANIMACAO DE ENTRADA
+
+(() => {
+
+    const loader = document.getElementById("gdev-loader");
+
+    if (!loader) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    try {
+
+        if (sessionStorage.getItem("gdevVisited")) {
+            return;
+        }
+
+        sessionStorage.setItem("gdevVisited", "true");
+
+    } catch (error) {
+        // Continua caso o armazenamento esteja indisponivel.
+    }
+
+    loader.classList.add("loader-active");
+
+    setTimeout(() => {
+
+        loader.classList.add("loader-hidden");
+
+        setTimeout(() => {
+
+            loader.remove();
+
+        }, 500);
+
+    }, 1200);
+
+})();

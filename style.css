@@ -893,3 +893,136 @@ header {
     }
 
 }
+
+/* G DEV - TELA DE CARREGAMENTO */
+
+#gdev-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #142e48,
+        #080d19 70%
+    );
+
+    transition: opacity 0.5s ease,
+                visibility 0.5s ease;
+}
+
+#gdev-loader.loader-active {
+    display: flex;
+}
+
+#gdev-loader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-symbol {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+}
+
+.loader-logo {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #a0ecff,
+        #438bf8
+    );
+
+    color: #080d19;
+    font-size: 40px;
+    font-weight: 900;
+
+    box-shadow: 0 0 35px
+        rgba(98, 202, 255, 0.4);
+}
+
+.loader-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(98, 202, 255, 0.15);
+    border-top-color: #62caff;
+    border-bottom-color: #62caff;
+    border-radius: 50%;
+
+    animation: loaderSpin 1.5s linear infinite;
+}
+
+.loader-content h2 {
+    color: #f3f7ff;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    margin: 25px 0 10px;
+}
+
+.loader-content p {
+    color: #62caff;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.loader-track {
+    width: 160px;
+    height: 3px;
+    background: #273651;
+    border-radius: 10px;
+    margin: 25px auto 0;
+    overflow: hidden;
+}
+
+.loader-progress {
+    height: 100%;
+    width: 0;
+    background: #62caff;
+    box-shadow: 0 0 15px #62caff;
+}
+
+.loader-active .loader-progress {
+    animation: loaderProgress 1.2s ease forwards;
+}
+
+@keyframes loaderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loaderProgress {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #gdev-loader {
+        display: none !important;
+    }
+
+}
