@@ -1,0 +1,31 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 128 128">
+
+    <defs>
+        <linearGradient id="blue"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+
+            <stop offset="0%" stop-color="#62caff"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+
+        </linearGradient>
+    </defs>
+
+    <rect x="4"
+          y="4"
+          width="120"
+          height="120"
+          rx="27"
+          fill="url(#blue)"/>
+
+    <text x="64"
+          y="88"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="80"
+          font-weight="bold"
+          fill="#080d19">G</text>
+
+</svg>
