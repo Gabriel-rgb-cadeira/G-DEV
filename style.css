@@ -1196,3 +1196,151 @@ header {
 }
 
 /* FIM DO MENU MOBILE */
+
+
+/* =========================================
+   G DEV 2.0 - WHATSAPP FLUTUANTE
+========================================= */
+
+.gdev-whatsapp {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+/* BOTAO PRINCIPAL */
+
+.gdev-whatsapp-button {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #25d366,
+        #128c7e
+    );
+
+    color: #ffffff;
+    border-radius: 50%;
+    text-decoration: none;
+
+    box-shadow: 0 0 25px rgba(37, 211, 102, 0.4);
+
+    animation: gdevWhatsappPulse 2.5s infinite;
+
+    transition: transform 0.3s ease;
+}
+
+.gdev-whatsapp-button:hover {
+    transform: scale(1.12);
+    color: #ffffff;
+}
+
+/* MENSAGEM DE ATENDIMENTO */
+
+.gdev-whatsapp-message {
+    position: relative;
+
+    padding: 15px 20px;
+
+    background: rgba(16, 25, 44, 0.97);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    border-radius: 14px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    animation: gdevMessageAppear 0.6s 2s both;
+}
+
+.gdev-whatsapp-message strong {
+    display: block;
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.gdev-whatsapp-message span {
+    display: block;
+    color: #b5c2d8;
+    font-size: 12px;
+}
+
+/* ANIMACAO PULSANTE */
+
+@keyframes gdevWhatsappPulse {
+
+    0%, 100% {
+        box-shadow:
+            0 0 0 0 rgba(37, 211, 102, 0.4),
+            0 0 20px rgba(37, 211, 102, 0.3);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 12px rgba(37, 211, 102, 0),
+            0 0 35px rgba(37, 211, 102, 0.5);
+    }
+
+}
+
+/* ENTRADA DA MENSAGEM */
+
+@keyframes gdevMessageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* VERSAO MOBILE */
+
+@media (max-width: 768px) {
+
+    .gdev-whatsapp {
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .gdev-whatsapp-button {
+        width: 54px;
+        height: 54px;
+    }
+
+    .gdev-whatsapp-message {
+        display: none;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gdev-whatsapp-button,
+    .gdev-whatsapp-message {
+        animation: none;
+        transition: none;
+    }
+
+}
+
+/* FIM DO WHATSAPP FLUTUANTE */
