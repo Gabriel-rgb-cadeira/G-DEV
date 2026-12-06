@@ -2203,3 +2203,361 @@ header {
 }
 
 /* FIM DO FAQ */
+
+/* =========================================
+   G DEV 2.0 - RODAPE PROFISSIONAL
+========================================= */
+
+.gdev-footer {
+    position: relative;
+    padding: 65px 0 25px;
+
+    background: linear-gradient(
+        180deg,
+        #0c1424,
+        #060a12
+    );
+
+    border-top: 1px solid #273651;
+}
+
+/* ILUMINACAO SUPERIOR */
+
+.gdev-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #62caff,
+        transparent
+    );
+
+    box-shadow: 0 0 20px rgba(98, 202, 255, 0.6);
+}
+
+/* ORGANIZACAO DAS COLUNAS */
+
+.gdev-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 35px;
+    padding-bottom: 45px;
+}
+
+/* IDENTIDADE DA MARCA */
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #f3f7ff;
+    font-size: 26px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.footer-brand .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: #62caff;
+    color: #080d19;
+    border-radius: 12px;
+
+    box-shadow: 0 0 20px rgba(98, 202, 255, 0.25);
+}
+
+.footer-slogan {
+    color: #62caff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 20px 0 12px;
+}
+
+.footer-description {
+    color: #b5c2d8;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 280px;
+}
+
+/* REDES SOCIAIS */
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: #10192c;
+    border: 1px solid #273651;
+    border-radius: 12px;
+
+    color: #62caff;
+    text-decoration: none;
+
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.footer-socials a:hover {
+    transform: translateY(-5px);
+    background: #62caff;
+    color: #080d19;
+
+    box-shadow: 0 0 20px rgba(98, 202, 255, 0.4);
+}
+
+/* CORES DAS REDES SOCIAIS */
+
+.footer-socials a[aria-label="Instagram"]:hover {
+    background: linear-gradient(
+        45deg,
+        #feda75,
+        #d62976,
+        #962fbf
+    );
+    color: #ffffff;
+}
+
+.footer-socials a[aria-label="GitHub"]:hover {
+    background: #ffffff;
+    color: #080d19;
+}
+
+.footer-socials a[aria-label="WhatsApp"]:hover {
+    background: #25d366;
+    color: #080d19;
+}
+
+/* COLUNAS DE NAVEGACAO */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+}
+
+.footer-column h3 {
+    position: relative;
+    color: #f3f7ff;
+    font-size: 16px;
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 30px;
+    height: 2px;
+
+    background: #62caff;
+    border-radius: 2px;
+}
+
+.footer-column a,
+.footer-column p {
+    color: #b5c2d8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    text-decoration: none;
+}
+
+.footer-column a {
+    transition: color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: #62caff;
+    transform: translateX(4px);
+}
+
+/* DISPONIBILIDADE */
+
+.footer-availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 10px;
+    padding: 12px;
+
+    background: rgba(34, 197, 94, 0.06);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 10px;
+
+    color: #b5c2d8;
+    font-size: 11px;
+}
+
+.footer-availability span {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+
+    background: #22c55e;
+    border-radius: 50%;
+
+    animation: gdevFooterPulse 2s infinite;
+}
+
+@keyframes gdevFooterPulse {
+
+    0%, 100% {
+        box-shadow: 0 0 5px #22c55e;
+    }
+
+    50% {
+        box-shadow: 0 0 15px #22c55e;
+    }
+
+}
+
+/* DIREITOS AUTORAIS */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-top: 1px solid #273651;
+    padding-top: 25px;
+}
+
+.footer-bottom p {
+    color: #b5c2d8;
+    font-size: 12px;
+    margin: 0 0 8px;
+}
+
+.footer-bottom .footer-credit {
+    color: #62caff;
+    font-size: 11px;
+}
+
+/* VOLTAR AO TOPO */
+
+.footer-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    background: #10192c;
+    border: 1px solid #273651;
+    border-radius: 10px;
+
+    color: #f3f7ff;
+    font-size: 12px;
+    text-decoration: none;
+
+    transition: border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.footer-top span {
+    color: #62caff;
+    font-size: 18px;
+}
+
+.footer-top:hover {
+    transform: translateY(-4px);
+    border-color: #62caff;
+}
+
+/* ACESSIBILIDADE */
+
+.gdev-footer a:focus-visible {
+    outline: 2px solid #62caff;
+    outline-offset: 4px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+    .gdev-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .gdev-footer {
+        padding: 45px 0 90px;
+    }
+
+    .gdev-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-top {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+/* REDUCAO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gdev-footer *,
+    .gdev-footer *::before,
+    .gdev-footer *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* FIM DO RODAPE PROFISSIONAL */

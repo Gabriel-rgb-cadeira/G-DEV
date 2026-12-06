@@ -674,3 +674,19 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // FIM DA ANIMACAO DO PROCESSO
+
+// =========================================
+// G DEV 2.0 - ANO AUTOMATICO DO RODAPE
+// =========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const footerYear = document.getElementById("footer-year");
+
+    if (footerYear) {
+        footerYear.textContent = new Date().getFullYear();
+    }
+
+});
+
+// FIM DO ANO AUTOMATICO
