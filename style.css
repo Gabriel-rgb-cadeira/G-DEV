@@ -1344,3 +1344,266 @@ header {
 }
 
 /* FIM DO WHATSAPP FLUTUANTE */
+
+/* =========================================
+   G DEV 2.0 - SOBRE O DESENVOLVEDOR
+========================================= */
+
+#sobre {
+    padding: 100px 0;
+    scroll-margin-top: 100px;
+
+    background: radial-gradient(
+        ellipse at 15% 50%,
+        rgba(32, 105, 200, 0.12),
+        transparent 55%
+    );
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 65px;
+    margin-top: 35px;
+}
+
+/* PERFIL DO DESENVOLVEDOR */
+
+.about-profile {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.about-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(98, 202, 255, 0.45);
+
+    box-shadow:
+        0 0 35px rgba(98, 202, 255, 0.15),
+        0 20px 50px rgba(0, 0, 0, 0.4);
+
+    animation: gdevProfileFloat 6s ease-in-out infinite;
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.about-photo:hover img {
+    transform: scale(1.05);
+}
+
+/* IDENTIFICACAO SOBRE A FOTO */
+
+.about-photo-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 25px 25px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(8, 13, 25, 0.98)
+    );
+}
+
+.about-photo-info h3 {
+    font-size: 28px;
+    color: #ffffff;
+    margin: 0 0 5px;
+}
+
+.about-photo-info p {
+    color: #62caff;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* STATUS DE DISPONIBILIDADE */
+
+.about-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 12px;
+
+    background: #10192c;
+    border: 1px solid #273651;
+    border-radius: 12px;
+
+    color: #b5c2d8;
+    font-size: 12px;
+}
+
+.about-status span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 12px #22c55e;
+}
+
+/* APRESENTACAO */
+
+.about-content h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.15;
+    color: #f3f7ff;
+    margin: 0 0 25px;
+}
+
+.about-content p {
+    color: #b5c2d8;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.about-content h3 {
+    font-size: 16px;
+    color: #ffffff;
+    margin: 30px 0 15px;
+}
+
+/* TECNOLOGIAS */
+
+.about-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.about-tech span {
+    padding: 9px 15px;
+    border: 1px solid #273651;
+    border-radius: 8px;
+    background: #10192c;
+    color: #b5c2d8;
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.about-tech span:hover {
+    transform: translateY(-4px);
+    border-color: #62caff;
+}
+
+.about-tech .tech-html {
+    color: #ff7849;
+}
+
+.about-tech .tech-css {
+    color: #62caff;
+}
+
+.about-tech .tech-js {
+    color: #f7df1e;
+}
+
+/* DIFERENCIAIS */
+
+.about-features {
+    display: grid;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.about-features div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+    background: rgba(16, 25, 44, 0.7);
+    border: 1px solid #273651;
+    border-radius: 10px;
+
+    color: #f3f7ff;
+    font-size: 14px;
+}
+
+.about-features strong {
+    color: #62caff;
+}
+
+/* ANIMACAO DA FOTO */
+
+@keyframes gdevProfileFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+/* VERSAO MOBILE */
+
+@media (max-width: 768px) {
+
+    #sobre {
+        padding: 65px 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-profile {
+        max-width: 350px;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+    .about-content .actions {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .about-content .actions a {
+        text-align: center;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-photo {
+        animation: none;
+    }
+
+    .about-photo img,
+    .about-tech span {
+        transition: none;
+    }
+
+}
+
+/* FIM DA SECAO SOBRE */
