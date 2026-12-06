@@ -1026,3 +1026,173 @@ header {
     }
 
 }
+
+/* =========================================
+   G DEV 2.0 - MENU MOBILE MODERNO
+========================================= */
+
+.mobile-toggle,
+.mobile-budget {
+    display: none;
+}
+
+/* VERSAO PARA CELULARES */
+
+@media (max-width: 768px) {
+
+    header nav.wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header .desktop-budget {
+        display: none;
+    }
+
+    /* BOTAO HAMBURGUER */
+
+    .mobile-toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+
+        background: #10192c;
+        border: 1px solid #273651;
+        border-radius: 10px;
+
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .mobile-toggle span {
+        display: block;
+        width: 23px;
+        height: 2px;
+
+        background: #62caff;
+        border-radius: 5px;
+
+        transition:
+            transform 0.3s ease,
+            opacity 0.3s ease;
+    }
+
+    /* ANIMACAO DO BOTAO EM X */
+
+    .mobile-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-toggle.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* PAINEL DO MENU */
+
+    #mobile-menu.nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        box-sizing: border-box;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+
+        padding: 20px;
+
+        background: rgba(16, 25, 44, 0.97);
+        backdrop-filter: blur(20px);
+
+        border: 1px solid rgba(98, 202, 255, 0.3);
+        border-radius: 18px;
+
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transform: translateY(-15px);
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease,
+            transform 0.3s ease;
+
+        z-index: 1000;
+    }
+
+    /* MENU ABERTO */
+
+    #mobile-menu.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    /* LINKS DO MENU */
+
+    #mobile-menu a {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 16px;
+
+        color: #f3f7ff;
+        font-size: 15px;
+        text-decoration: none;
+
+        border-radius: 8px;
+        border-bottom: 1px solid #273651;
+
+        transition: background 0.2s ease;
+    }
+
+    #mobile-menu a:hover {
+        background: rgba(98, 202, 255, 0.08);
+        color: #62caff;
+    }
+
+    /* BOTAO DE ORCAMENTO */
+
+    #mobile-menu .mobile-budget {
+        display: block;
+        background: #62caff;
+        color: #080d19;
+        font-weight: 750;
+        text-align: center;
+        border: none;
+        margin-top: 10px;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mobile-toggle span,
+    #mobile-menu {
+        transition: none;
+    }
+
+}
+
+/* FIM DO MENU MOBILE */

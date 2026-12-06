@@ -381,14 +381,57 @@
 
 </div>
     <a href="#conteudo" class="skip">Pular para o conteúdo</a>
-    <header>
-        <nav class="wrap" aria-label="Navegação principal">
-            <a href="#inicio" class="brand"><span class="mark" aria-hidden="true">G</span> G Dev</a>
-            <div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Meus projetos</a><a href="./orcamento.html">Orçamento</a><a
-                    href="#contato">Contato</a></div>
-            <a href="./orcamento.html" class="button outline">Iniciar projeto</a>
-        </nav>
-    </header>
+   
+<header>
+
+    <nav class="wrap" aria-label="Navegação principal">
+
+        <a href="#inicio" class="brand">
+            <span class="mark" aria-hidden="true">G</span>
+            G Dev
+        </a>
+
+        <!-- BOTAO MENU MOBILE -->
+
+        <button class="mobile-toggle"
+                id="mobile-toggle"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- LINKS DE NAVEGACAO -->
+
+        <div class="nav-links" id="mobile-menu">
+
+            <a href="#servicos">Serviços</a>
+
+            <a href="#projetos">Meus projetos</a>
+
+            <a href="#contato">Contato</a>
+
+            <a href="./orcamento.html"
+               class="mobile-budget">
+                Solicitar orçamento
+            </a>
+
+        </div>
+
+        <a href="./orcamento.html"
+           class="button outline desktop-budget">
+            Iniciar projeto
+        </a>
+
+    </nav>
+
+</header>
+
     <main id="conteudo">
         <section class="hero" id="inicio" aria-labelledby="titulo">
             <div class="wrap hero-grid">
