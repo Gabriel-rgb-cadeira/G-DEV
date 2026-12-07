@@ -73,9 +73,9 @@
 
 <!-- FIM DO SEO PAGINA DE ORCAMENTO -->
 
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=20">
 
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=20" defer></script>
 
 <!-- FAVICON G DEV -->
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -134,107 +134,155 @@
 
         </section>
 
-        <!-- SIMULADOR DE ORCAMENTO G DEV -->
+        
+<!-- G DEV 2.0 - ORCAMENTO INTERATIVO -->
 
 <section class="section" id="orcamento"
-    aria-labelledby="orcamento-titulo">
+         aria-labelledby="orcamento-titulo">
 
     <div class="wrap">
 
-        <p class="kicker">Monte seu projeto</p>
+        <div class="wizard-header">
+            <p class="kicker">MONTE SEU PROJETO</p>
 
-        <h2 id="orcamento-titulo">
-            Quanto custa transformar seu negócio?
-        </h2>
+            <h2 id="orcamento-titulo">
+                Seu próximo projeto <span>começa aqui.</span>
+            </h2>
 
-        <p class="lead">
-            Personalize seu projeto e descubra
-            uma estimativa de investimento.
-        </p>
+            <p class="lead">
+                Personalize seu projeto em quatro etapas.
+            </p>
+        </div>
 
-        <div class="budget-grid">
+        <div class="wizard-container" id="budget-wizard">
 
-            <div class="budget-options">
+            <!-- INDICADORES DE ETAPAS -->
 
-                <h3>01 — Escolha seu projeto</h3>
+            <div class="wizard-steps">
+
+                <div class="wizard-step active" data-indicator="1">
+                    <span>1</span>
+                    <p>Projeto</p>
+                </div>
+
+                <div class="wizard-step" data-indicator="2">
+                    <span>2</span>
+                    <p>Extras</p>
+                </div>
+
+                <div class="wizard-step" data-indicator="3">
+                    <span>3</span>
+                    <p>Seus dados</p>
+                </div>
+
+                <div class="wizard-step" data-indicator="4">
+                    <span>4</span>
+                    <p>Resumo</p>
+                </div>
+
+            </div>
+
+            <!-- BARRA DE PROGRESSO -->
+
+            <div class="wizard-progress">
+                <div id="wizard-progress-bar"></div>
+            </div>
+
+            <p id="wizard-step-label">ETAPA 1 DE 4</p>
+
+            <!-- ETAPA 1 - PROJETO -->
+
+            <div class="wizard-panel" data-step="1">
+
+                <h3>Qual projeto vamos construir?</h3>
+
+                <p>Escolha a solução ideal para seu negócio.</p>
 
                 <div class="budget-types">
 
                     <label class="budget-option">
                         <input type="radio" name="site-type"
-                            value="350"
-                            data-name="Site institucional"
-                            checked>
+                               value="350"
+                               data-name="Site institucional"
+                               checked>
                         <span>Site institucional</span>
                         <strong>R$ 350</strong>
                     </label>
 
                     <label class="budget-option">
                         <input type="radio" name="site-type"
-                            value="550"
-                            data-name="Site profissional">
+                               value="550"
+                               data-name="Site profissional">
                         <span>Site profissional</span>
                         <strong>R$ 550</strong>
                     </label>
 
                     <label class="budget-option">
                         <input type="radio" name="site-type"
-                            value="650"
-                            data-name="Cardápio digital">
+                               value="650"
+                               data-name="Cardápio digital">
                         <span>Cardápio digital</span>
                         <strong>R$ 650</strong>
                     </label>
 
                     <label class="budget-option">
                         <input type="radio" name="site-type"
-                            value="750"
-                            data-name="Catálogo digital">
+                               value="750"
+                               data-name="Catálogo digital">
                         <span>Catálogo digital</span>
                         <strong>R$ 750</strong>
                     </label>
 
                     <label class="budget-option">
                         <input type="radio" name="site-type"
-                            value="900"
-                            data-name="Sistema de agendamento">
+                               value="900"
+                               data-name="Sistema de agendamento">
                         <span>Sistema de agendamento</span>
                         <strong>R$ 900</strong>
                     </label>
 
                 </div>
 
-                <h3>02 — Personalize seu projeto</h3>
+            </div>
+
+            <!-- ETAPA 2 - FUNCIONALIDADES -->
+
+            <div class="wizard-panel" data-step="2" hidden>
+
+                <h3>Personalize seu projeto</h3>
+
+                <p>Adicione funcionalidades para ir ainda mais longe.</p>
 
                 <div class="budget-extras">
 
                     <label class="budget-option">
                         <input type="checkbox" name="extra"
-                            value="100"
-                            data-name="Otimização SEO">
+                               value="100"
+                               data-name="Otimização SEO">
                         <span>Otimização SEO</span>
                         <strong>+ R$ 100</strong>
                     </label>
 
                     <label class="budget-option">
                         <input type="checkbox" name="extra"
-                            value="150"
-                            data-name="Aplicativo instalável PWA">
+                               value="150"
+                               data-name="Aplicativo instalável PWA">
                         <span>Aplicativo instalável (PWA)</span>
                         <strong>+ R$ 150</strong>
                     </label>
 
                     <label class="budget-option">
                         <input type="checkbox" name="extra"
-                            value="120"
-                            data-name="Identidade visual">
+                               value="120"
+                               data-name="Identidade visual">
                         <span>Identidade visual</span>
                         <strong>+ R$ 120</strong>
                     </label>
 
                     <label class="budget-option">
                         <input type="checkbox" name="extra"
-                            value="80"
-                            data-name="Animações personalizadas">
+                               value="80"
+                               data-name="Animações personalizadas">
                         <span>Animações personalizadas</span>
                         <strong>+ R$ 80</strong>
                     </label>
@@ -243,43 +291,124 @@
 
             </div>
 
-            <!-- RESUMO DO ORCAMENTO -->
+            <!-- ETAPA 3 - DADOS DO CLIENTE -->
 
-            <div class="budget-summary">
+            <div class="wizard-panel" data-step="3" hidden>
 
-                <p class="kicker">Seu investimento</p>
+                <h3>Vamos conhecer você!</h3>
 
-                <p class="budget-from">A partir de</p>
+                <p>Conte um pouco sobre você e seu negócio.</p>
 
-                <div id="budget-total" aria-live="polite">
+                <div class="wizard-fields">
+
+                    <label for="client-name">
+                        Seu nome *
+                    </label>
+
+                    <input type="text"
+                           id="client-name"
+                           placeholder="Digite seu nome"
+                           autocomplete="name"
+                           maxlength="100"
+                           required>
+
+                    <label for="client-company">
+                        Nome da empresa
+                    </label>
+
+                    <input type="text"
+                           id="client-company"
+                           placeholder="Sua empresa ou negócio"
+                           autocomplete="organization"
+                           maxlength="150">
+
+                    <label for="client-description">
+                        Conte sobre seu projeto
+                    </label>
+
+                    <textarea id="client-description"
+                              rows="5"
+                              maxlength="1500"
+                              placeholder="Como você imagina seu novo site?"></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- ETAPA 4 - RESUMO -->
+
+            <div class="wizard-panel" data-step="4" hidden>
+
+                <h3>Seu projeto está pronto para começar!</h3>
+
+                <p>Confira as informações antes de solicitar seu orçamento.</p>
+
+                <div class="wizard-review">
+
+                    <p class="kicker">CLIENTE</p>
+
+                    <h4 id="review-name"></h4>
+
+                    <p id="review-company"></p>
+
+                    <hr>
+
+                    <h4>Seu projeto</h4>
+
+                    <ul id="wizard-items"></ul>
+
+                    <hr>
+
+                    <h4>Descrição do projeto</h4>
+
+                    <p id="review-description"></p>
+
+                </div>
+
+            </div>
+
+            <!-- INVESTIMENTO DINAMICO -->
+
+            <div class="wizard-investment">
+
+                <p class="kicker">SEU INVESTIMENTO</p>
+
+                <p>A partir de</p>
+
+                <div id="wizard-total" aria-live="polite">
                     R$ 350,00
                 </div>
 
-                <p class="budget-note">
-                    Estimativa personalizada para seu projeto.
+                <p class="wizard-disclaimer">
+                    Valores estimados, sujeitos à análise do projeto.
+                    Domínio, hospedagem paga, manutenção e serviços
+                    externos não inclusos.
                 </p>
 
-                <hr>
+            </div>
 
-                <h3>Resumo do projeto</h3>
+            <!-- NAVEGACAO -->
 
-                <ul id="budget-items">
-                    <li>Site institucional</li>
-                </ul>
+            <p id="wizard-feedback" role="status"></p>
+
+            <div class="wizard-navigation">
 
                 <button type="button"
-                    class="budget-whatsapp"
-                    id="send-budget">
-                    Solicitar orçamento via WhatsApp ↗
+                        id="wizard-prev"
+                        hidden>
+                    ← Voltar
                 </button>
 
-                <p id="budget-feedback" role="status"></p>
+                <button type="button"
+                        id="wizard-next">
+                    Continuar →
+                </button>
 
-                <p class="budget-disclaimer">
-                    Valores estimados, sujeitos à análise
-                    do projeto. Domínio, hospedagem paga,
-                    manutenção e serviços externos não inclusos.
-                </p>
+                <button type="button"
+                        id="wizard-send"
+                        hidden>
+                    Solicitar pelo WhatsApp ↗
+                </button>
 
             </div>
 
@@ -288,6 +417,8 @@
     </div>
 
 </section>
+
+<!-- FIM DO ORCAMENTO INTERATIVO -->
 
     </main>
 

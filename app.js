@@ -375,19 +375,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-// G DEV 2.0 - SIMULADOR DE ORCAMENTO
+
+// G DEV 2.0 - ORCAMENTO INTERATIVO
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const simulator = document.querySelector("#orcamento");
+    const wizard = document.getElementById("budget-wizard");
 
-    if (!simulator) return;
+    if (!wizard) return;
 
-    const inputs = simulator.querySelectorAll("input");
-    const totalDisplay = document.querySelector("#budget-total");
-    const itemsDisplay = document.querySelector("#budget-items");
-    const sendButton = document.querySelector("#send-budget");
-    const feedback = document.querySelector("#budget-feedback");
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    const panels = wizard.querySelectorAll(".wizard-panel");
+    const indicators = wizard.querySelectorAll(".wizard-step");
+
+    const progressBar = document.getElementById("wizard-progress-bar");
+    const stepLabel = document.getElementById("wizard-step-label");
+
+    const prevButton = document.getElementById("wizard-prev");
+    const nextButton = document.getElementById("wizard-next");
+    const sendButton = document.getElementById("wizard-send");
+
+    const totalDisplay = document.getElementById("wizard-total");
+    const itemsDisplay = document.getElementById("wizard-items");
+    const feedback = document.getElementById("wizard-feedback");
+
+    const clientName = document.getElementById("client-name");
+    const clientCompany = document.getElementById("client-company");
+    const clientDescription = document.getElementById("client-description");
+
+    // FORMATACAO MONETARIA
 
     const formatBRL = value => {
 
@@ -398,113 +416,326 @@ document.addEventListener("DOMContentLoaded", () => {
 
     };
 
-    // Calcular valores selecionados
+    // CALCULAR ORCAMENTO
 
     function getBudget() {
 
-        const site = simulator.querySelector(
+        const site = wizard.querySelector(
             'input[name="site-type"]:checked'
         );
 
         const extras = Array.from(
-            simulator.querySelectorAll(
+            wizard.querySelectorAll(
                 'input[name="extra"]:checked'
             )
         );
 
-        let total = Number(site.value);
+        const items = [
 
-        extras.forEach(extra => {
+            {
+                name: site.dataset.name,
+                price: Number(site.value)
+            },
 
-            total += Number(extra.value);
+            ...extras.map(extra => ({
+                name: extra.dataset.name,
+                price: Number(extra.value)
+            }))
 
-        });
+        ];
+
+        const total = items.reduce(
+            (sum, item) => sum + item.price,
+            0
+        );
 
         return {
+
             site: site.dataset.name,
             extras: extras.map(extra => extra.dataset.name),
+            items: items,
             total: total
+
         };
 
     }
 
-    // Atualizar resumo automaticamente
+    // ATUALIZAR INVESTIMENTO
 
-    function updateBudget() {
+    function updateTotal() {
 
         const budget = getBudget();
 
         totalDisplay.textContent = formatBRL(budget.total);
 
+    }
+
+    // GERAR RESUMO DO CLIENTE
+
+    function updateReview() {
+
+        const budget = getBudget();
+
+        document.getElementById("review-name").textContent =
+            clientName.value.trim();
+
+        document.getElementById("review-company").textContent =
+            clientCompany.value.trim() || "Empresa não informada";
+
+        document.getElementById("review-description").textContent =
+            clientDescription.value.trim() ||
+            "Descrição não informada.";
+
         itemsDisplay.replaceChildren();
 
-        [budget.site, ...budget.extras].forEach(item => {
+        budget.items.forEach(item => {
 
             const li = document.createElement("li");
 
-            li.textContent = item;
+            const name = document.createElement("span");
+            name.textContent = item.name;
+
+            const price = document.createElement("strong");
+            price.textContent = formatBRL(item.price);
+
+            li.append(name, price);
 
             itemsDisplay.appendChild(li);
 
         });
 
-        totalDisplay.classList.remove("price-update");
+    }
 
-        void totalDisplay.offsetWidth;
+    // EXIBIR ETAPA ATUAL
 
-        totalDisplay.classList.add("price-update");
+    function showStep(moveFocus = false) {
+
+        panels.forEach(panel => {
+
+            panel.hidden =
+                Number(panel.dataset.step) !== currentStep;
+
+        });
+
+        indicators.forEach(indicator => {
+
+            const step = Number(indicator.dataset.indicator);
+
+            indicator.classList.toggle(
+                "active",
+                step === currentStep
+            );
+
+            indicator.classList.toggle(
+                "completed",
+                step < currentStep
+            );
+
+            indicator.querySelector("span").textContent =
+                step < currentStep ? "✓" : step;
+
+            if (step === currentStep) {
+
+                indicator.setAttribute("aria-current", "step");
+
+            } else {
+
+                indicator.removeAttribute("aria-current");
+
+            }
+
+        });
+
+        progressBar.style.width =
+            `${(currentStep / totalSteps) * 100}%`;
+
+        stepLabel.textContent =
+            `ETAPA ${currentStep} DE ${totalSteps}`;
+
+        prevButton.hidden = currentStep === 1;
+
+        nextButton.hidden = currentStep === totalSteps;
+
+        sendButton.hidden = currentStep !== totalSteps;
+
+        feedback.textContent = "";
+
+        if (currentStep === totalSteps) {
+
+            updateReview();
+
+        }
+
+        updateTotal();
+
+        if (moveFocus) {
+
+            const heading = wizard.querySelector(
+                `.wizard-panel[data-step="${currentStep}"] h3`
+            );
+
+            heading.setAttribute("tabindex", "-1");
+            heading.focus({ preventScroll: true });
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            document.getElementById("orcamento").scrollIntoView({
+
+                behavior: reducedMotion ? "instant" : "smooth",
+                block: "start"
+
+            });
+
+        }
 
     }
 
-    inputs.forEach(input => {
+    // VALIDAR NOME DO CLIENTE
 
-        input.addEventListener("change", updateBudget);
+    function validateClient() {
 
-    });
-
-    // Enviar solicitacao pelo WhatsApp
-
-    sendButton.addEventListener("click", () => {
-
-        const budget = getBudget();
-
-        // Aproveitar o WhatsApp que ja existe no site
-
-        const existingLink = document.querySelector(
-            'a[href*="wa.me/"], a[href*="api.whatsapp.com/send"]'
-        );
-
-        if (!existingLink) {
+        if (!clientName.value.trim()) {
 
             feedback.textContent =
-                "WhatsApp ainda não configurado.";
+                "Por favor, informe seu nome para continuar.";
+
+            clientName.setAttribute("aria-invalid", "true");
+
+            clientName.focus();
+
+            return false;
+
+        }
+
+        clientName.removeAttribute("aria-invalid");
+
+        return true;
+
+    }
+
+    // BOTAO CONTINUAR
+
+    nextButton.addEventListener("click", () => {
+
+        if (currentStep === 3 && !validateClient()) {
 
             return;
 
         }
 
-        const whatsappURL = new URL(existingLink.href);
+        if (currentStep < totalSteps) {
+
+            currentStep++;
+
+            showStep(true);
+
+        }
+
+    });
+
+    // BOTAO VOLTAR
+
+    prevButton.addEventListener("click", () => {
+
+        if (currentStep > 1) {
+
+            currentStep--;
+
+            showStep(true);
+
+        }
+
+    });
+
+    // ATUALIZACAO AUTOMATICA DOS PRECOS
+
+    wizard.querySelectorAll(
+        'input[name="site-type"], input[name="extra"]'
+    ).forEach(input => {
+
+        input.addEventListener("change", updateTotal);
+
+    });
+
+    clientName.addEventListener("input", () => {
+
+        if (clientName.value.trim()) {
+
+            feedback.textContent = "";
+
+            clientName.removeAttribute("aria-invalid");
+
+        }
+
+    });
+
+    // ENVIAR ORCAMENTO PELO WHATSAPP
+
+    sendButton.addEventListener("click", () => {
+
+        if (!clientName.value.trim()) {
+
+            currentStep = 3;
+
+            showStep(true);
+
+            validateClient();
+
+            return;
+
+        }
+
+        const budget = getBudget();
 
         const message = [
+
             "Olá! Conheci a G Dev pelo site.",
+
             "",
-            "Gostaria de solicitar um orçamento.",
+
+            "*SOLICITAÇÃO DE ORÇAMENTO - G DEV*",
+
             "",
-            "Projeto: " + budget.site,
+
+            "*Nome:* " + clientName.value.trim(),
+
+            "*Empresa:* " +
+                (clientCompany.value.trim() || "Não informada"),
+
             "",
-            "Funcionalidades adicionais:",
-            budget.extras.length
-                ? budget.extras.map(e => "- " + e).join("\n")
-                : "Nenhuma",
+
+            "*Projeto e funcionalidades:*",
+
+            ...budget.items.map(item =>
+                "- " + item.name + ": " + formatBRL(item.price)
+            ),
+
             "",
-            "Investimento estimado: " + formatBRL(budget.total),
+
+            "*Descrição do projeto:*",
+
+            clientDescription.value.trim() ||
+                "Não informada.",
+
             "",
+
+            "*Investimento estimado:*",
+
+            "A partir de " + formatBRL(budget.total),
+
+            "",
+
             "Gostaria de conversar sobre meu projeto!"
+
         ].join("\n");
 
-        whatsappURL.searchParams.set("text", message);
+        const whatsappURL = new URL(
+            "https://wa.me/5511921606294"
+        );
 
-        feedback.textContent = "";
+        whatsappURL.searchParams.set("text", message);
 
         window.open(
             whatsappURL.toString(),
@@ -514,9 +745,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    updateBudget();
+    // INICIALIZAR SIMULADOR
+
+    showStep();
 
 });
+
+// FIM DO ORCAMENTO INTERATIVO
 
 // G DEV - ANIMACAO DE ENTRADA
 

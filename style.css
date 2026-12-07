@@ -2561,3 +2561,455 @@ header {
 }
 
 /* FIM DO RODAPE PROFISSIONAL */
+
+/* =========================================
+   G DEV 2.0 - ORCAMENTO INTERATIVO
+========================================= */
+
+.wizard-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.wizard-header h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+}
+
+.wizard-header h2 span {
+    color: #62caff;
+}
+
+.wizard-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px;
+    background: linear-gradient(
+        145deg,
+        #10192c,
+        #0b1220
+    );
+    border: 1px solid #273651;
+    border-radius: 26px;
+    box-shadow: 0 0 50px rgba(98, 202, 255, 0.07);
+    color: #f3f7ff;
+}
+
+.wizard-container [hidden] {
+    display: none !important;
+}
+
+/* INDICADORES DE ETAPAS */
+
+.wizard-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.wizard-step {
+    text-align: center;
+    color: #8291aa;
+}
+
+.wizard-step span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 10px;
+    border: 1px solid #273651;
+    border-radius: 50%;
+    background: #19263b;
+    font-size: 18px;
+    font-weight: 700;
+    transition: all 0.35s ease;
+}
+
+.wizard-step p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.wizard-step.active {
+    color: #62caff;
+}
+
+.wizard-step.active span {
+    background: #62caff;
+    color: #080d19;
+    border-color: #62caff;
+    box-shadow: 0 0 25px rgba(98, 202, 255, 0.45);
+}
+
+.wizard-step.completed {
+    color: #62caff;
+}
+
+.wizard-step.completed span {
+    background: #17394a;
+    color: #62caff;
+    border-color: #62caff;
+}
+
+/* BARRA DE PROGRESSO */
+
+.wizard-progress {
+    width: 100%;
+    height: 7px;
+    background: #273651;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#wizard-progress-bar {
+    width: 25%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #168bff,
+        #62caff
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#wizard-step-label {
+    color: #62caff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 20px 0 30px;
+}
+
+/* PAINEIS DO SIMULADOR */
+
+.wizard-panel {
+    animation: wizardReveal 0.45s ease both;
+}
+
+.wizard-panel h3 {
+    font-size: clamp(23px, 4vw, 30px);
+    margin: 0 0 10px;
+    color: #f3f7ff;
+}
+
+.wizard-panel > p {
+    color: #b5c2d8;
+    margin: 0 0 25px;
+    line-height: 1.6;
+}
+
+@keyframes wizardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* OPCOES DE PROJETO */
+
+.wizard-container .budget-types,
+.wizard-container .budget-extras {
+    display: grid;
+    gap: 12px;
+}
+
+.wizard-container .budget-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: #0c1424;
+    border: 1px solid #273651;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.wizard-container .budget-option:hover {
+    border-color: #62caff;
+    transform: translateY(-2px);
+}
+
+.wizard-container .budget-option:has(input:checked) {
+    background: rgba(98, 202, 255, 0.09);
+    border-color: #62caff;
+    box-shadow: 0 0 18px rgba(98, 202, 255, 0.08);
+}
+
+.wizard-container .budget-option input {
+    accent-color: #62caff;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.wizard-container .budget-option span {
+    flex: 1;
+    min-width: 0;
+}
+
+.wizard-container .budget-option strong {
+    color: #62caff;
+    white-space: nowrap;
+}
+
+/* DADOS DO CLIENTE */
+
+.wizard-fields {
+    display: grid;
+    gap: 12px;
+}
+
+.wizard-fields label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #dbe7f7;
+}
+
+.wizard-fields input,
+.wizard-fields textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #273651;
+    border-radius: 12px;
+    background: #080d19;
+    color: #f3f7ff;
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.wizard-fields input:focus,
+.wizard-fields textarea:focus {
+    border-color: #62caff;
+    box-shadow: 0 0 15px rgba(98, 202, 255, 0.15);
+}
+
+.wizard-fields textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* RESUMO DO PROJETO */
+
+.wizard-review {
+    padding: 25px;
+    background: #080d19;
+    border: 1px solid #273651;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.wizard-review h4 {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #f3f7ff;
+}
+
+.wizard-review p {
+    color: #b5c2d8;
+    line-height: 1.6;
+}
+
+.wizard-review hr {
+    border: 0;
+    border-top: 1px solid #273651;
+    margin: 22px 0;
+}
+
+#wizard-items {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+#wizard-items li {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #273651;
+    color: #dbe7f7;
+}
+
+#review-description {
+    white-space: pre-wrap;
+}
+
+/* INVESTIMENTO ESTIMADO */
+
+.wizard-investment {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(98, 202, 255, 0.10),
+        #080d19
+    );
+    border: 1px solid #273651;
+    border-radius: 16px;
+}
+
+.wizard-investment p {
+    margin: 5px 0;
+}
+
+#wizard-total {
+    color: #62caff;
+    font-size: clamp(32px, 6vw, 46px);
+    font-weight: 800;
+    margin: 8px 0;
+    text-shadow: 0 0 20px rgba(98, 202, 255, 0.2);
+    font-variant-numeric: tabular-nums;
+}
+
+.wizard-disclaimer {
+    color: #b5c2d8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* BOTOES DE NAVEGACAO */
+
+.wizard-navigation {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.wizard-navigation button {
+    padding: 16px 22px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#wizard-prev {
+    background: transparent;
+    color: #b5c2d8;
+    border: 1px solid #273651;
+}
+
+#wizard-next {
+    flex: 1;
+    background: linear-gradient(
+        135deg,
+        #62caff,
+        #168bff
+    );
+    color: #080d19;
+    border: none;
+}
+
+#wizard-send {
+    flex: 1;
+    background: linear-gradient(
+        135deg,
+        #25d366,
+        #16a34a
+    );
+    color: #052e16;
+    border: none;
+}
+
+.wizard-navigation button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(98, 202, 255, 0.18);
+}
+
+.wizard-navigation button:focus-visible,
+.wizard-container input:focus-visible {
+    outline: 2px solid #62caff;
+    outline-offset: 4px;
+}
+
+#wizard-feedback {
+    color: #fca5a5;
+    font-size: 14px;
+}
+
+#wizard-feedback:empty {
+    display: none;
+}
+
+/* RESPONSIVIDADE MOBILE */
+
+@media (max-width: 768px) {
+
+    .wizard-container {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .wizard-step span {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .wizard-step p {
+        font-size: 11px;
+    }
+
+    .wizard-container .budget-option {
+        padding: 14px;
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .wizard-investment,
+    .wizard-review {
+        padding: 18px;
+    }
+
+    .wizard-navigation {
+        flex-wrap: wrap;
+    }
+
+    .wizard-navigation button {
+        padding: 15px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .wizard-container {
+        padding: 15px;
+    }
+
+    .wizard-navigation {
+        flex-direction: column;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wizard-container *,
+    .wizard-container *::before,
+    .wizard-container *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* FIM DO ORCAMENTO INTERATIVO */
